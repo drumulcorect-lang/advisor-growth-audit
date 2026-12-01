@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A practical website growth audit for financial advisors. Review SEO, AI-search signals, conversion paths, and trust indicators.">
+  <meta name="theme-color" content="#101c2c">
+  <title>Financial Advisor Growth Audit</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Advisor Growth Audit home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong id="brand-name">ADVISOR GROWTH AUDIT</strong><small>THE DIGITAL PRESENCE CHECKUP</small></span>
+      </a>
+      <div class="topbar-note"><span class="status-dot"></span> BUILT FOR FINANCIAL ADVISORY FIRMS</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">YOUR WEBSITE, THROUGH A PROSPECT'S EYES</p>
+          <h1>Is your website making it easy for the right clients to <em>find</em> and <em>choose</em> you?</h1>
+          <p class="hero-intro">Get a practical review of your firm's SEO foundations, AI-search signals, conversion experience, and trust indicators — with a prioritized list of improvements.</p>
+          <div class="hero-points">
+            <span><i>01</i> Search visibility signals</span>
+            <span><i>02</i> Conversion opportunities</span>
+            <span><i>03</i> Trust &amp; clarity checks</span>
+          </div>
+        </div>
+        <div class="hero-aside" aria-label="Audit overview">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="hero-stat"><strong>4</strong><span>growth pillars</span></div>
+          <div class="hero-aside-bottom"><span>SEO</span><span>AI SEARCH</span><span>CRO</span><span>TRUST</span></div>
+        </div>
+      </section>
+
+      <section class="workspace" id="workspace">
+        <div class="form-panel" id="form-panel">
+          <div class="panel-heading">
+            <div class="step-label"><span>01</span> START YOUR FREE AUDIT</div>
+            <h2>Let's take a look at your website.</h2>
+            <p>Enter your firm's main website and contact details to unlock your on-screen audit report.</p>
+          </div>
+          <form id="audit-form" novalidate>
+            <div class="field full-field">
+              <label for="website">Firm website <b>*</b></label>
+              <div class="input-with-icon"><span class="input-prefix">↗</span><input id="website" name="website" type="url" placeholder="https://yourfirm.com" autocomplete="url" required></div>
+              <small>We'll scan the public homepage and standard site discovery files.</small>
+            </div>
+            <div class="field">
+              <label for="fullName">Your name <b>*</b></label>
+              <input id="fullName" name="fullName" type="text" placeholder="Alex Morgan" autocomplete="name" maxlength="100" required>
+            </div>
+            <div class="field">
+              <label for="firmName">Firm name</label>
+              <input id="firmName" name="firmName" type="text" placeholder="Morgan Wealth Partners" autocomplete="organization" maxlength="120">
+            </div>
+            <div class="field full-field">
+              <label for="email">Work email <b>*</b></label>
+              <input id="email" name="email" type="email" placeholder="alex@yourfirm.com" autocomplete="email" maxlength="254" required>
+            </div>
+            <div class="consent-block full-field">
+              <label class="check-row"><input id="privacyAccepted" type="checkbox" required><span>I have read the <a href="/privacy.html" target="_blank" rel="noopener">privacy notice</a> and agree to the use of my details to generate and deliver this audit. <b>*</b></span></label>
+              <label class="check-row optional"><input id="marketingOptIn" type="checkbox"><span>I'd also like to receive occasional website growth insights. I can unsubscribe at any time.</span></label>
+            </div>
+            <p class="form-error full-field" id="form-error" role="alert" aria-live="polite"></p>
+            <button class="primary-button full-field" id="submit-button" type="submit"><span>Run my free website audit</span><b>→</b></button>
+          </form>
+          <div class="form-foot"><span class="lock-icon">▣</span> No passwords or account access needed. We only review public website signals.</div>
+        </div>
+
+        <div class="loading-panel hidden" id="loading-panel" aria-live="polite">
+          <div class="loader-orb"><span></span></div>
+          <p class="eyebrow">ANALYZING YOUR PUBLIC WEBSITE</p>
+          <h2>Checking the signals that shape a first impression.</h2>
+          <p class="loading-copy">This usually takes a few moments. We're reviewing the homepage and standard discovery files.</p>
+          <div class="loading-track"><span></span></div>
+          <div class="loading-steps"><span>Page structure</span><span>Search signals</span><span>Trust &amp; conversion</span></div>
+        </div>
+
+        <section class="report-panel hidden" id="report-panel" aria-live="polite">
+          <div class="report-topline">
+            <div><div class="step-label"><span>02</span> YOUR WEBSITE GROWTH REPORT</div><p class="report-site" id="report-site"></p><p class="report-date" id="report-date"></p></div>
+            <div class="report-actions"><button class="secondary-button" id="download-report" type="button">↓ Export JSON</button><button class="secondary-button" id="print-report" type="button">Print / Save PDF</button><button class="text-button" id="new-audit" type="button">New audit ↗</button></div>
+          </div>
+          <div class="score-layout">
+            <div class="score-card">
+              <div class="score-ring" id="score-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="score-track" cx="60" cy="60" r="51"></circle><circle class="score-progress" id="score-progress" cx="60" cy="60" r="51"></circle></svg><div class="score-ring-inner"><strong id="overall-score">—</strong><span>OUT OF 100</span></div></div>
+              <div class="score-label"><strong id="grade-label">Your growth score</strong><span id="score-summary">Based on public website signals</span></div>
+            </div>
+            <div class="score-explainer"><p class="eyebrow">THE BIG PICTURE</p><h2 id="report-headline">Your website has opportunities to capture more demand.</h2><p>This score is a directional snapshot of the checks below, not a search ranking or a prediction of leads. Use the recommendations to decide what to improve first.</p><div class="mini-stats" id="mini-stats"></div></div>
+          </div>
+          <div class="section-heading"><div><p class="eyebrow">THE FOUR PILLARS</p><h3>Where your website stands</h3></div><span class="section-note">Weighted category scores</span></div>
+          <div class="category-grid" id="category-grid"></div>
+          <div class="section-heading opportunities-heading"><div><p class="eyebrow">YOUR NEXT BEST MOVES</p><h3>Prioritized growth opportunities</h3></div><span class="section-note">Start with the highest-impact fixes</span></div>
+          <div class="opportunity-list" id="opportunity-list"></div>
+          <div class="all-checks-heading"><div><p class="eyebrow">THE DETAIL</p><h3>All audit checks</h3></div><span class="section-note">Open a pillar to see individual checks</span></div>
+          <div class="check-groups" id="check-groups"></div>
+          <div class="report-disclaimer" id="report-disclaimer"></div>
+          <div class="report-cta hidden" id="report-cta"><div><p class="eyebrow">READY FOR THE NEXT STEP?</p><h3>Turn the findings into a practical growth plan.</h3><p>Discuss which improvements are most likely to make a difference for your firm.</p></div><a id="cta-link" class="primary-button" href="#" target="_blank" rel="noopener">Talk through your audit <b>↗</b></a></div>
+          <div class="report-footer"><span>ADVISOR GROWTH AUDIT</span><span>One-page heuristic scan · Not a compliance review</span></div>
+        </section>
+      </section>
+
+      <section class="method-section">
+        <div><p class="eyebrow">WHAT THIS CHECKS</p><h2>Four dimensions.<br><em>One clearer picture.</em></h2></div>
+        <div class="method-grid">
+          <article><span>01 / SEO</span><h3>Can search engines understand the page?</h3><p>Titles, descriptions, headings, crawl signals, internal links, and content basics.</p></article>
+          <article><span>02 / AI SEARCH</span><h3>Is the firm easy to interpret?</h3><p>Structured data, clear service language, question-led content, and expert attribution.</p></article>
+          <article><span>03 / CONVERSION</span><h3>Is the next step obvious?</h3><p>Calls to action, contact paths, enquiry forms, mobile setup, and proof signals.</p></article>
+          <article><span>04 / TRUST</span><h3>Does the page communicate credibility?</h3><p>Professional context, transparency, privacy links, and visible contact information.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><span>© <span id="year"></span> <span id="footer-brand">Advisor Growth Audit</span></span><span>Built for better digital experiences in financial advice.</span><a href="/privacy.html">Privacy notice</a></footer>
+  </div>
+</body>
+</html>

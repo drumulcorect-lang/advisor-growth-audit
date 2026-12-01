@@ -1,0 +1,14 @@
+{
+  "name": "financial-advisor-growth-audit",
+  "version": "1.0.0",
+  "private": false,
+  "description": "An open-source website growth audit lead magnet for financial advisory firms.",
+  "type": "commonjs",
+  "engines": { "node": ">=20.0.0" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}
